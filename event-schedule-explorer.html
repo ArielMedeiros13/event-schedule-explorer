@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Event Schedule Explorer</title>
+  <meta name="twitter:description" content="Searchable event schedule explorer with day switching, filters, badges and expandable session details." />
+  <meta name="twitter:title" content="Event Schedule Explorer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Searchable event schedule explorer with day switching, filters, badges and expandable session details." />
+  <meta property="og:title" content="Event Schedule Explorer" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Searchable event schedule explorer with day switching, filters, badges and expandable session details." />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <link rel="stylesheet" href="event-schedule-explorer.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="header-brand" href="#" aria-label="Back to top">AGENDA</a>
+    <div class="header-title">
+      <h1>Event Schedule Explorer</h1>
+      <p class="header-dates">Sample Conference · April 14-15, 2026</p>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <!-- Seleção de dia -->
+    <nav class="day-nav" role="tablist" aria-label="Selecionar dia">
+      <button class="day-tab is-active" type="button" data-day="2026-04-14" role="tab" aria-selected="true">
+        <span class="day-tab-num">14</span>
+        <span class="day-tab-label">APR · TUE</span>
+      </button>
+      <button class="day-tab" type="button" data-day="2026-04-15" role="tab" aria-selected="false">
+        <span class="day-tab-num">15</span>
+        <span class="day-tab-label">APR · WED</span>
+      </button>
+    </nav>
+
+    <!-- Filtros -->
+    <section class="filters" aria-label="Filtros da programação">
+
+      <!-- Busca -->
+      <div class="filter-search">
+        <label for="searchInput" class="sr-only">Buscar atividade</label>
+        <div class="search-wrap">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Title, speaker, track…" autocomplete="off" spellcheck="false" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Palco -->
+      <div class="filter-row-palco">
+        <div class="filter-field">
+          <label for="stageSelect" class="filter-label">Palco</label>
+          <div class="select-wrap">
+            <select id="stageSelect" class="filter-select">
+              <option value="__all__">All stages</option>
+            </select>
+            <svg class="select-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eixos temáticos -->
+      <div class="filter-group">
+        <div class="filter-group-head">
+          <span class="filter-label">Tracks</span>
+          <div class="filter-actions">
+            <button class="text-btn" id="eixosAll" type="button">All</button>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <button class="text-btn" id="eixosNone" type="button">None</button>
+          </div>
+        </div>
+        <div id="eixosWrap" class="chips-scroll" role="group" aria-label="Filter by track"></div>
+      </div>
+
+      <!-- Acessibilidade -->
+      <div class="filter-group" id="acessFilterGroup">
+        <div class="filter-group-head">
+          <span class="filter-label">Accessibility</span>
+          <div class="filter-actions">
+            <button class="text-btn" id="acessAll" type="button">All</button>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <button class="text-btn" id="acessNone" type="button">None</button>
+          </div>
+        </div>
+        <div id="acessWrap" class="chips-scroll" role="group" aria-label="Filter by accessibility support"></div>
+      </div>
+
+    </section>
+
+    <!-- Barra de resultados -->
+    <div class="results-bar" aria-live="polite" aria-atomic="true">
+      <span id="resultCount" class="results-count"></span>
+      <div class="results-bar-right">
+        <span id="activeFiltersTag" class="active-filters-tag" hidden></span>
+        <button class="now-btn" id="nowBtn" type="button" aria-label="Ir para agora" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+          </svg>
+          Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Lista -->
+    <section aria-label="Lista da programação">
+      <div id="listWrap" class="event-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Portfolio sample schedule explorer.</p>
+  </footer>
+
+  <script src="event-schedule-explorer.js" defer></script>
+</body>
+</html>
